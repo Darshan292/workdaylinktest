@@ -10,7 +10,6 @@ from pathlib import Path
 
 from dotenv import load_dotenv
 from dash import Dash, html
-from werkzeug.serving import make_ssl_devcert
 
 from workday_auth import register_workday_auth
 
@@ -23,20 +22,6 @@ load_dotenv(BASE_DIR / ".env")
 # Local HTTPS certificate for browser -> localhost during development.
 # This certificate is NOT used to verify Python -> Workday TLS requests.
 # ---------------------------------------------------------------------
-CERT_FILE = BASE_DIR / "localhost.crt"
-KEY_FILE = BASE_DIR / "localhost.key"
-
-if not CERT_FILE.exists() or not KEY_FILE.exists():
-    print("Generating a self-signed localhost development certificate...")
-    make_ssl_devcert(str(BASE_DIR / "localhost"), host="localhost")
-
-if not CERT_FILE.exists() or not KEY_FILE.exists():
-    raise RuntimeError(
-        "Could not create localhost.crt and localhost.key. "
-        "Generate them with Werkzeug or provide the files beside app.py."
-    )
-
-SSL_CONTEXT = (str(CERT_FILE), str(KEY_FILE))
 
 
 # ---------------------------------------------------------------------
