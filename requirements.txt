@@ -1,0 +1,4 @@
+dash
+requests
+python-dotenv
+gunicorn
