@@ -247,13 +247,12 @@ app.layout = html.Div(
 )
 
 
+import os
+
 if __name__ == "__main__":
-    port = int(os.getenv("APP_PORT", "8050"))
-    print(f"Starting local test dashboard at https://localhost:{port}")
-    print("A browser certificate warning is expected for a self-signed local certificate.")
+
     app.run(
-        host="127.0.0.1",
-        port=port,
         debug=False,
-        use_reloader=False,
+        host="0.0.0.0",
+        port=int(os.environ.get("PORT", 10000))
     )
